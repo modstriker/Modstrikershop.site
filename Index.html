@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MODSTRIKE BR</title>
+  <style>
+    :root {
+      --preto: #111;
+      --cinza: #222;
+      --texto: #fff;
+      --rosa: #E1306C;
+      --verde-matrix: #00ff00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--texto);
+      overflow-x: hidden;
+      background: var(--preto);
+      position: relative;
+    }
+
+    /* Fundo hacker estilo Matrix */
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: black;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border-bottom: 2px solid var(--verde-matrix);
+      box-shadow: 0 0 12px var(--verde-matrix);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: var(--verde-matrix);
+      text-shadow:
+        0 0 6px var(--verde-matrix),
+        0 0 10px var(--verde-matrix),
+        0 0 20px var(--verde-matrix);
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: var(--verde-matrix);
+      text-shadow:
+        0 0 4px var(--verde-matrix),
+        0 0 8px var(--verde-matrix);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 12px;
+      box-shadow:
+        0 0 10px var(--verde-matrix),
+        inset 0 0 20px var(--verde-matrix);
+    }
+
+    .container p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      color: var(--verde-matrix);
+      text-shadow:
+        0 0 3px var(--verde-matrix),
+        0 0 6px var(--verde-matrix);
+    }
+
+    .precos {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow:
+        0 0 12px rgba(0, 255, 0, 0.7),
+        inset 0 0 15px rgba(0, 255, 0, 0.4);
+      margin-bottom: 20px;
+      color: var(--verde-matrix);
+      text-shadow:
+        0 0 4px var(--verde-matrix),
+        0 0 8px var(--verde-matrix);
+    }
+
+    .precos h2 {
+      margin-bottom: 20px;
+      color: var(--verde-matrix);
+      text-shadow:
+        0 0 8px var(--verde-matrix),
+        0 0 16px var(--verde-matrix);
+    }
+
+    .precos p {
+      font-size: 1.1em;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-adicionar {
+      background-color: var(--rosa);
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9em;
+      box-shadow:
+        0 0 6px var(--rosa),
+        0 0 15px var(--rosa);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-adicionar:hover {
+      background-color: #c7285d;
+      box-shadow:
+        0 0 10px #c7285d,
+        0 0 25px #c7285d;
+    }
+
+    .botao-instagram,
+    .botao-telegram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s ease;
+      position: relative;
+      z-index: 1;
+      color: white;
+      box-shadow: 0 0 20px;
+    }
+
+    .botao-instagram {
+      background-color: var(--rosa);
+      box-shadow:
+        0 0 8px var(--rosa),
+        0 0 20px var(--rosa);
+    }
+    .botao-instagram:hover {
+      background-color: #c7285d;
+      box-shadow:
+        0 0 12px #c7285d,
+        0 0 30px #c7285d;
+    }
+
+    .botao-telegram {
+      background-color: #0088cc;
+      box-shadow:
+        0 0 8px #0088cc,
+        0 0 20px #0088cc;
+      margin-left: 15px;
+    }
+    .botao-telegram:hover {
+      background-color: #006699;
+      box-shadow:
+        0 0 12px #006699,
+        0 0 30px #006699;
+    }
+
+    .botao-instagram svg,
+    .botao-telegram svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #aaa;
+      background-color: #1a1a1a;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+
+      .container p,
+      .precos p {
+        font-size: 1em;
+      }
+
+      .botao-instagram,
+      .botao-telegram {
+        width: 90%;
+        padding: 12px;
+        font-size: 1em;
+        margin-left: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="matrix"></div>
+
+  <header>
+    <h1>MODSTRIKE BR</h1>
+    <p>Mod Menu Blood Strike • 100% Seguro • Teste Grátis • Suporte Direto</p>
+  </header>
+
+  <div class="container">
+    <p>🔥 Tenha acesso aos melhores mods do Blood Strike! Anti-ban, atualizados e com suporte rápido.</p>
+
+    <div class="precos">
+      <h2>Tabela de Preços</h2>
+      <p><span>🕐 Teste Grátis:</span> <span>1 hora</span> <button class="btn-adicionar" onclick="adicionarPedido('Teste Grátis - 1 hora (Gratuito)')">Adicionar</button></p>
+      <p><span>🔐 Key 1 Dia:</span> <span>R$6,00</span> <button class="btn-adicionar" onclick="adicionarPedido('Key 1 Dia - R$6,00')">Adicionar</button></p>
+      <p><span>📦 Key 7 Dias:</span> <span>R$20,00</span> <button class="btn-adicionar" onclick="adicionarPedido('Key 7 Dias - R$20,00')">Adicionar</button></p>
+      <p><span>💎 Key 30 Dias:</span> <span>R$80,00</span> <button class="btn-adicionar" onclick="adicionarPedido('Key 30 Dias - R$80,00')">Adicionar</button></p>
+      <p><span>♾️ Key Permanente:</span> <span>R$100,00</span> <button class="btn-adicionar" onclick="adicionarPedido('Key Permanente - R$100,00')">Adicionar</button></p>
+    </div>
+
+    <a class="botao-instagram" href="https://www.instagram.com/nata_valentiim?igsh=YWg0amIwcnp0aHBi" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm8.5 1.5a4.25 4.25 0 0 1 4.25 4.25v8.5a4.25 4.25 0 0 1-4.25 4.25h-8.5a4.25 4.25 0 0 1-4.25-4.25v-8.5a4.25 4.25 0 0 1 4.25-4.25h8.5zm-4.25 4a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5zm0 1.5a3.25 3.25 0 1 1 0 6.5 3.25 3.25 0 0 1 0-6.5zm4.75-.75a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+      </svg>
+      📸 Acesse meu Instagram
+    </a>
+
+    <a class="botao-telegram" href="https://t.me/jogoscracked" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M9.032 17.995l-.347 4.995c.5 0 .716-.216.974-.476l2.339-2.255 4.847 3.562c.887.49 1.52.238 1.75-.804l3.176-14.914c.33-1.53-.564-2.135-1.51-1.766L2.664 9.398c-1.496.587-1.48 1.42-.254 1.824l5.845 1.823 13.57-8.519c.634-.386 1.213-.174.736.211"/>
+      </svg>
+      ✈️ Acesse nosso Telegram
+    </a>
+  </div>
+
+  <footer>
+    © 2025 MODSTRIKE BR — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Matrix background effect
+    const canvas = document.createElement('canvas');
+    document.getElementById('matrix').appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()-_=+[]{}|;:,.<>?';
+    const fontSize = 16;
+    const columns = Math.floor(width / fontSize);
+
+    const drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = Math.random() * height;
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#00ff00'; // verde clássico hacker
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        drops[i] += 0.3; // velocidade lenta
+
+        if (drops[i] * fontSize > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    // Função para redirecionar ao Instagram com mensagem do pedido
+    function adicionarPedido(item) {
+      const pedido = encodeURIComponent(`Olá, quero comprar: ${item}`);
+      const instagramURL = `https://www.instagram.com/direct/inbox/?text=${pedido}`;
+      // Como Instagram não suporta enviar texto direto na URL do direct inbox, usaremos link do perfil
+      // e alertamos o usuário para enviar a mensagem manualmente:
+      alert(`Você será redirecionado para o Instagram.\nPor favor, envie a seguinte mensagem:\n\n${decodeURIComponent(pedido)}`);
+      window.open('https://www.instagram.com/nata_valentiim/', '_blank');
+    }
+  </script>
+</body>
+</html>
